@@ -73,7 +73,11 @@ export function cardBackground(id, i) {
   const base = BASES[(i * 5) % BASES.length];
   const glow = `radial-gradient(circle at ${GLOWS[h % GLOWS.length]}, #67e8f9aa 0%, transparent 45%)`;
   const pattern = PATTERNS[(h >>> 4) % PATTERNS.length];
-  return [pattern, glow, base].join(', ');
+  // Soft dark bands behind the artist, year and title keep white text readable.
+  // (Done as gradients, not text-shadow: PDF export turns text shadows into boxes.)
+  const readability = 'linear-gradient(to bottom, #000a 0%, #0000 30%, #0000 70%, #000a 100%), '
+    + 'radial-gradient(ellipse 55% 26% at 50% 50%, #0007 0%, #0000 100%)';
+  return [readability, pattern, glow, base].join(', ');
 }
 
 export const escapeHtml = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
