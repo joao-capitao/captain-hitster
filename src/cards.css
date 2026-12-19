@@ -3,7 +3,7 @@
 #songs th { text-align: left; color: var(--muted); font-weight: 500; position: sticky; top: 0; background: var(--panel); padding: 6px; }
 #songs td { border-top: 1px solid var(--line); padding: 4px 6px; vertical-align: middle; }
 #songs td[contenteditable] { border-radius: 6px; outline: none; }
-#songs td[contenteditable]:focus { background: #2a2540; }
+#songs td[contenteditable]:focus { background: #13233a; }
 #songs td.year { font-weight: 700; width: 70px; }
 #songs tr.flag td.year { color: var(--warn); }
 #songs tr.flag td.year::after { content: ' ⚠'; }
@@ -22,18 +22,21 @@
 }
 .sheet .label { position: absolute; top: 3mm; left: 0; right: 0; text-align: center; font: 9pt system-ui, sans-serif; color: #999; }
 .card { width: 55mm; height: 55mm; position: relative; overflow: hidden; outline: .2mm dashed #c8c8c8; outline-offset: -.1mm; }
-.card.front { display: flex; flex-direction: column; align-items: center; justify-content: center; background: #fff; color: #111; }
-.card.front .qr { width: 38mm; height: 38mm; }
+.card.front {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; color: #7dd3fc;
+  background: radial-gradient(circle at 50% 35%, #0b2a4a 0%, #030508 70%);
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.card.front .qr { width: 38mm; height: 38mm; background: #fff; padding: 2.5mm; border-radius: 3mm; box-shadow: 0 0 0 .5mm #38bdf8; }
 .card.front .qr svg { width: 100%; height: 100%; display: block; }
-.card.front .mark { margin-top: 2mm; font: 700 7pt system-ui, sans-serif; letter-spacing: .3em; color: #555; }
+.card.front .mark { margin-top: 2.2mm; font: 800 6.5pt system-ui, sans-serif; letter-spacing: .28em; }
 .card.back {
   display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center;
   padding: 5mm 4mm; color: #fff;
-  background: linear-gradient(150deg, hsl(var(--h) 80% 55%), hsl(calc(var(--h) + 50) 75% 40%));
   -webkit-print-color-adjust: exact; print-color-adjust: exact;
 }
 .card.back .artist { font: 700 10pt/1.15 system-ui, sans-serif; }
-.card.back .year { font: 900 30pt/1 system-ui, sans-serif; letter-spacing: -.02em; }
+.card.back .year { font: 900 30pt/1 system-ui, sans-serif; letter-spacing: -.02em; text-shadow: 0 0 4mm #38bdf880; }
 .card.back .title { font: italic 600 9.5pt/1.15 system-ui, sans-serif; }
 .card.back .long { font-size: 8pt; }
 .card.back .vlong { font-size: 6.8pt; }

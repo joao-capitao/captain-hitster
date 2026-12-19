@@ -38,10 +38,23 @@ export function yearLooksSuspicious(rawTitle, album) {
   return album?.album_type === 'compilation' || SUSPICIOUS.test(rawTitle) || SUSPICIOUS.test(album?.name || '');
 }
 
-export function hueFor(id) {
+// Black + cool blue gradients for the card backs; each song gets one of these.
+const GRADIENTS = [
+  'linear-gradient(150deg, #03060c 0%, #1d4ed8 100%)',
+  'linear-gradient(150deg, #0ea5e9 0%, #1e3a8a 100%)',
+  'linear-gradient(160deg, #22d3ee 0%, #0b1220 85%)',
+  'linear-gradient(140deg, #3b82f6 0%, #020617 100%)',
+  'linear-gradient(150deg, #38bdf8 0%, #3730a3 100%)',
+  'linear-gradient(160deg, #000000 0%, #0284c7 100%)',
+  'linear-gradient(150deg, #60a5fa 0%, #1e40af 60%, #0a0f1c 100%)',
+  'radial-gradient(circle at 30% 20%, #06b6d4 0%, #0c1a33 55%, #000 100%)',
+  'linear-gradient(135deg, #0f172a 0%, #2563eb 55%, #67e8f9 100%)',
+  'radial-gradient(circle at 70% 80%, #2563eb 0%, #0b1220 60%, #000 100%)',
+];
+export function gradientFor(id) {
   let h = 0;
   for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-  return h % 360;
+  return GRADIENTS[h % GRADIENTS.length];
 }
 
 export const escapeHtml = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

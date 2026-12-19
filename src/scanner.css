@@ -8,7 +8,7 @@ button.linklike { background: none; border: 0; color: var(--muted); text-decorat
 .disc {
   width: 180px; height: 180px; border-radius: 50%; display: grid; place-items: center; font-size: 64px;
   background: radial-gradient(circle, #222 18%, #111 19%, #1a1a1a 40%, #0d0d0d 70%, #222 71%);
-  box-shadow: 0 0 0 6px #ffffff10, 0 20px 60px #ff3d7f40;
+  box-shadow: 0 0 0 6px #38bdf820, 0 20px 60px #2563eb60;
 }
 .disc.spin { animation: spin 3s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
@@ -17,4 +17,4 @@ button.linklike { background: none; border: 0; color: var(--muted); text-decorat
 .reveal { display: flex; gap: 14px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 12px; width: 100%; }
 .reveal img { width: 72px; height: 72px; border-radius: 10px; object-fit: cover; }
 .r-title { font-weight: 700; }
-.r-year { font-size: 1.6rem; font-weight: 900; color: var(--accent); }
+.r-year { font-size: 1.6rem; font-weight: 900; color: var(--accent); text-shadow: 0 0 18px #38bdf880; }
