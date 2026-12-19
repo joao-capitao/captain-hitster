@@ -41,6 +41,12 @@
 .card.back .long { font-size: 8pt; }
 .card.back .vlong { font-size: 6.8pt; }
 .card.blank { outline: none; }
+/* Pop style (White Girl Bangers): lowercase Arial, brat-like */
+.card.t-pop .artist { font: 700 11pt/1.1 Arial, Helvetica, sans-serif; text-transform: lowercase; letter-spacing: -.01em; }
+.card.t-pop .year { font: 900 32pt/1 Arial, Helvetica, sans-serif; letter-spacing: -.04em; }
+.card.t-pop .title { font: 400 10pt/1.15 Arial, Helvetica, sans-serif; text-transform: lowercase; font-style: normal; }
+.card.t-pop .title.long { font-size: 8.5pt; } .card.t-pop .title.vlong { font-size: 7pt; }
+.card.front.t-pop .mark { font: 700 8pt Arial, Helvetica, sans-serif; letter-spacing: 0; text-transform: lowercase; }
 
 @media print {
   @page { size: A4; margin: 0; }

@@ -65,31 +65,46 @@ export const THEMES = {
   },
   wgb: {
     name: 'White Girl Bangers',
-    label: 'WHITE GIRL BANGERS',
+    label: 'white girl bangers',
+    // Bright "brat" lime and fresh mints with pastel pink accents: pop, not jungle.
     bases: [
-      'linear-gradient(135deg, #a3e635 0%, #166534 100%)',
-      'linear-gradient(150deg, #3f6212 0%, #0a1405 100%)',
-      'linear-gradient(160deg, #050a03 0%, #2f5a14 55%, #84cc16 100%)',
-      'linear-gradient(135deg, #4d7c0f 0%, #10b981 100%)',
-      'linear-gradient(135deg, #14532d 0%, #65a30d 100%)',
-      'linear-gradient(200deg, #bef264 0%, #3a6b17 50%, #071006 100%)',
-      'linear-gradient(135deg, #1a2e0c 0%, #365314 50%, #86efac 100%)',
-      'conic-gradient(from 210deg at 30% 30%, #a3e635, #2f5a14, #0a1405, #a3e635)',
-      'linear-gradient(135deg, #34d399 0%, #3f6212 100%)',
-      'linear-gradient(135deg, #22c55e 0%, #052e16 100%)',
-      'linear-gradient(120deg, #071006 0%, #071006 35%, #a3e635 100%)',
-      'conic-gradient(from 30deg at 70% 70%, #3a6b17, #d9f99d, #050a03, #3a6b17)',
+      'linear-gradient(135deg, #8ace00 0%, #b6f23d 100%)',
+      'linear-gradient(160deg, #e6fbb8 0%, #8ace00 100%)',
+      'linear-gradient(135deg, #a7f3d0 0%, #6ee7b7 50%, #bef264 100%)',
+      'linear-gradient(135deg, #8ace00 0%, #8ace00 55%, #f9a8d4 130%)',
+      'radial-gradient(circle at 30% 30%, #f7fee7 0%, #a3e635 60%, #7cc000 100%)',
+      'linear-gradient(200deg, #d8fbdc 0%, #80ed99 60%, #57cc99 100%)',
+      'conic-gradient(from 120deg at 60% 40%, #bef264, #86efac, #d9f99d, #fbcfe8, #bef264)',
+      'linear-gradient(135deg, #9ae600 0%, #9ae600 60%, #f0fdf4 100%)',
+      'linear-gradient(135deg, #b7e4a0 0%, #e4f7c5 60%, #fbcfe8 120%)',
+      'linear-gradient(160deg, #bef264 0%, #4ade80 100%)',
     ],
-    glow: '#d9f99daa',
-    front: 'radial-gradient(circle at 50% 35%, #2f5a14 0%, #0a1405 72%)',
-    accent: '#a3e635',
-    labelColor: '#d9f99d',
+    glows: ['#ffffffd0', '#f9a8d4b0', '#ffffffa0', '#fbcfe8c0'],
+    patterns: ['sparkles', 'hearts', 'glitter', 'sparkles', 'none'],
+    readability: false,
+    text: '#10180a',
+    textClass: 't-pop',
+    front: 'radial-gradient(circle at 50% 30%, #c8f560 0%, #8ace00 70%)',
+    frontPattern: 'sparkles',
+    accent: '#f472b6',
+    labelColor: '#10180a',
   },
 };
 export const DEFAULT_THEME = 'captain';
 export const themeOf = (key) => THEMES[key] || THEMES[DEFAULT_THEME];
 
 const GLOWS = ['20% 15%', '85% 20%', '80% 85%', '15% 80%', '50% 50%'];
+// Single-quoted and fully encoded, so it is safe inside an HTML style="" attribute.
+const svg = (w, body) => `url('data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${w}' viewBox='0 0 ${w} ${w}'>${body}</svg>`).replace(/'/g, '%27')}')`;
+const STAR = (x, y, r, c, o) => `<path d='M${x} ${y - r}L${x + r * .22} ${y - r * .22}L${x + r} ${y}L${x + r * .22} ${y + r * .22}L${x} ${y + r}L${x - r * .22} ${y + r * .22}L${x - r} ${y}L${x - r * .22} ${y - r * .22}Z' fill='${c}' fill-opacity='${o}'/>`;
+const HEART = (x, y, s, c, o) => `<path transform='translate(${x} ${y}) scale(${s})' d='M0 3C0-1 5-2 6 2C7-2 12-1 12 3C12 7 6 10 6 11C6 10 0 7 0 3Z' fill='${c}' fill-opacity='${o}'/>`;
+const NAMED_PATTERNS = {
+  sparkles: svg(60, STAR(14, 14, 7, '#fff', .8) + STAR(44, 40, 4, '#fff', .7) + STAR(40, 10, 2.5, '#fff', .6) + STAR(12, 46, 3, '#fff', .6)) + ' 0 0 / 14mm 14mm',
+  hearts: svg(60, HEART(8, 8, 1.2, '#f472b6', .45) + HEART(36, 34, .9, '#fff', .6) + HEART(40, 6, .6, '#f472b6', .35)) + ' 0 0 / 13mm 13mm',
+  glitter: svg(50, [[5,7],[18,3],[31,12],[44,5],[9,22],[24,27],[39,24],[3,38],[17,44],[30,37],[46,41]].map(([x, y], k) => `<circle cx='${x}' cy='${y}' r='${k % 3 ? .9 : 1.5}' fill='#fff' fill-opacity='${k % 2 ? .75 : .5}'/>`).join('')) + ' 0 0 / 9mm 9mm',
+  none: 'linear-gradient(transparent 0 0)',
+};
+export const patternCss = (name) => NAMED_PATTERNS[name] || NAMED_PATTERNS.none;
 const PATTERNS = [
   'repeating-linear-gradient(135deg, #ffffff14 0 1.6mm, transparent 1.6mm 4.5mm)',
   'repeating-radial-gradient(circle at 85% 90%, #ffffff16 0 .5mm, transparent .5mm 3mm)',
@@ -106,8 +121,12 @@ function hash(id) {
 export function cardBackground(id, i, theme = themeOf()) {
   const h = hash(id);
   const base = theme.bases[(i * 5) % theme.bases.length];
-  const glow = `radial-gradient(circle at ${GLOWS[h % GLOWS.length]}, ${theme.glow} 0%, transparent 45%)`;
-  const pattern = PATTERNS[(h >>> 4) % PATTERNS.length];
+  const glowColor = theme.glows ? theme.glows[(h >>> 7) % theme.glows.length] : theme.glow;
+  const glow = `radial-gradient(circle at ${GLOWS[h % GLOWS.length]}, ${glowColor} 0%, transparent 45%)`;
+  const pattern = theme.patterns
+    ? patternCss(theme.patterns[(h >>> 4) % theme.patterns.length])
+    : PATTERNS[(h >>> 4) % PATTERNS.length];
+  if (theme.readability === false) return [pattern, glow, base].join(', ');
   // Soft dark bands behind the artist, year and title keep white text readable.
   // (Done as gradients, not text-shadow: PDF export turns text shadows into boxes.)
   const readability = 'linear-gradient(to bottom, #000a 0%, #0000 30%, #0000 70%, #000a 100%), '
