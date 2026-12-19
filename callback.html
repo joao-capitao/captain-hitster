@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Logging in…</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <p id="msg">Logging in to Spotify…</p>
+  </div>
+  <script type="module">
+    import { handleCallback } from '/src/spotify.js';
+    handleCallback()
+      .then((back) => location.replace(back))
+      .catch((e) => {
+        document.getElementById('msg').innerHTML =
+          '<div class="error"></div><p><a href="' + import.meta.env.BASE_URL + '">Back to the app</a></p>';
+        document.querySelector('.error').textContent = e.message;
+      });
+  </script>
+</body>
+</html>

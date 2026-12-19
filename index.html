@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#12101a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>My Hitster</title>
+  <link rel="stylesheet" href="/src/style.css" />
+  <link rel="stylesheet" href="/src/scanner.css" />
+</head>
+<body>
+  <div class="wrap app">
+    <header class="bar">
+      <h1>🎵 My <span>Hitster</span></h1>
+      <a href="cards.html" class="small">Card maker</a>
+    </header>
+
+    <div id="err" class="error hidden"></div>
+
+    <!-- Not logged in -->
+    <section id="loginView" class="panel center hidden">
+      <p>Log in with the Spotify Premium account that should play the music.</p>
+      <button id="loginBtn" class="primary big">Log in with Spotify</button>
+    </section>
+
+    <!-- Logged in -->
+    <section id="gameView" class="hidden">
+      <div class="panel">
+        <label class="muted small" for="device">Play music on</label>
+        <div class="row">
+          <select id="device" class="grow"></select>
+          <button id="refreshDevices" title="Refresh devices">↻</button>
+        </div>
+        <p id="noDevices" class="notice small hidden">No Spotify devices found. Open Spotify on the TV, speaker or computer that should play the music (play and pause any song once to wake it up), then tap ↻.</p>
+        <label class="small row" style="margin-top:8px"><input type="checkbox" id="skipIntro" /> Skip intros (start 30 s in)</label>
+      </div>
+
+      <!-- Idle -->
+      <div id="idle" class="stage">
+        <button id="scanBtn" class="primary huge">📷 Scan a card</button>
+      </div>
+
+      <!-- Camera -->
+      <div id="camera" class="stage hidden">
+        <video id="video" playsinline muted></video>
+        <button id="cancelScan">Cancel</button>
+      </div>
+
+      <!-- Playing -->
+      <div id="playing" class="stage hidden">
+        <div class="disc" id="disc">🎵</div>
+        <p class="status" id="status">Playing…</p>
+        <div id="reveal" class="reveal hidden">
+          <img id="cover" alt="" />
+          <div><div id="rTitle" class="r-title"></div><div id="rArtist" class="muted"></div><div id="rYear" class="r-year"></div></div>
+        </div>
+        <div class="controls">
+          <button id="pauseBtn">⏸ Pause</button>
+          <button id="replayBtn">↺ Replay</button>
+          <button id="revealBtn">👀 Reveal</button>
+        </div>
+        <button id="nextBtn" class="primary huge">📷 Next card</button>
+      </div>
+
+      <p class="center small"><button id="logoutBtn" class="linklike">Log out</button></p>
+    </section>
+  </div>
+  <script type="module" src="/src/scanner.js"></script>
+</body>
+</html>

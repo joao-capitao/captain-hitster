@@ -1,0 +1,20 @@
+.app { max-width: 520px; }
+.center { text-align: center; }
+button.big { font-size: 1.1rem; padding: .9em 1.4em; }
+button.huge { font-size: 1.35rem; padding: 1.1em 1.6em; width: 100%; border-radius: 20px; }
+button.linklike { background: none; border: 0; color: var(--muted); text-decoration: underline; font-weight: 400; }
+.stage { display: flex; flex-direction: column; align-items: center; gap: 16px; margin: 20px 0; }
+#video { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 20px; background: #000; }
+.disc {
+  width: 180px; height: 180px; border-radius: 50%; display: grid; place-items: center; font-size: 64px;
+  background: radial-gradient(circle, #222 18%, #111 19%, #1a1a1a 40%, #0d0d0d 70%, #222 71%);
+  box-shadow: 0 0 0 6px #ffffff10, 0 20px 60px #ff3d7f40;
+}
+.disc.spin { animation: spin 3s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.status { font-size: 1.2rem; font-weight: 600; margin: 0; }
+.controls { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.reveal { display: flex; gap: 14px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 12px; width: 100%; }
+.reveal img { width: 72px; height: 72px; border-radius: 10px; object-fit: cover; }
+.r-title { font-weight: 700; }
+.r-year { font-size: 1.6rem; font-weight: 900; color: var(--accent); }

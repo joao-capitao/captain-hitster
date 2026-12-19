@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Card maker — My Hitster</title>
+  <link rel="stylesheet" href="/src/style.css" />
+  <link rel="stylesheet" href="/src/cards.css" />
+</head>
+<body>
+  <div class="wrap no-print">
+    <header class="bar">
+      <h1>🎴 Card <span>maker</span></h1>
+      <div class="row">
+        <a href="./" class="small">Go to scanner →</a>
+        <span id="who" class="muted small"></span>
+        <button id="loginBtn" class="primary hidden">Log in with Spotify</button>
+        <button id="logoutBtn" class="hidden">Log out</button>
+      </div>
+    </header>
+
+    <div id="err" class="error hidden"></div>
+
+    <section class="panel">
+      <label class="muted small" for="playlist">Your Spotify playlist link</label>
+      <div class="row">
+        <input id="playlist" class="grow" type="url" placeholder="https://open.spotify.com/playlist/…" />
+        <button id="loadBtn" class="primary">Load songs</button>
+      </div>
+      <p class="muted small">Spotify only lets this app read playlists <b>you own</b>. Add songs to the playlist any time and press “Load songs” again — your year fixes are kept.</p>
+    </section>
+
+    <section id="listPanel" class="panel hidden">
+      <div class="row" style="justify-content: space-between">
+        <h2 id="plName" style="margin:0;font-size:1.1rem"></h2>
+        <div class="row small">
+          <label><input type="checkbox" id="onlyNew" /> Only songs not printed yet</label>
+          <label><input type="checkbox" id="onlyFlagged" /> Only ⚠ years to check</label>
+        </div>
+      </div>
+      <p class="muted small">⚠ = Spotify’s year is probably from a remaster or compilation. Check the original release year and fix it. Click any title, artist or year to edit it.</p>
+      <div class="table-scroll">
+        <table id="songs">
+          <thead><tr><th>Print</th><th>Title</th><th>Artist</th><th>Year</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="printPanel" class="panel hidden">
+      <div class="row" style="justify-content: space-between">
+        <div>
+          <b id="count"></b>
+          <div class="muted small">A4, 15 cards per sheet. Each sheet of fronts is followed by its backs (mirrored for double-sided printing).</div>
+        </div>
+        <div class="row">
+          <button id="markPrinted">Mark these as printed</button>
+          <button id="printBtn" class="primary">🖨️ Print / Save PDF</button>
+        </div>
+      </div>
+      <details class="small muted" style="margin-top:10px">
+        <summary>Printing tips</summary>
+        <ul>
+          <li>Paper: A4, scale <b>100% / Actual size</b>, margins <b>None</b>, turn on <b>Background graphics</b>, turn off headers/footers.</li>
+          <li>Double-sided: choose <b>flip on long edge</b>. Not sure? Print the first 2 pages and hold them up to a light.</li>
+          <li>No duplex printer? Print the fronts pages, put the stack back in the tray, and print the backs pages on the other side.</li>
+          <li>Thicker paper (200–250 g/m²) makes cards that feel like the real thing.</li>
+        </ul>
+      </details>
+    </section>
+
+    <h3 class="preview-title hidden" id="previewTitle">Preview</h3>
+  </div>
+
+  <div id="sheets" class="sheets"></div>
+
+  <script type="module" src="/src/cards.js"></script>
+</body>
+</html>
