@@ -1,6 +1,6 @@
 import QRCode from 'qrcode';
 import { api, login, logout, isLoggedIn, store, AuthError, ApiError } from './spotify.js';
-import { qrText, parsePlaylistId, cleanTitle, yearLooksSuspicious, cardBackground, escapeHtml } from './deck.js';
+import { qrText, parsePlaylistId, cleanTitle, yearLooksSuspicious, cardBackground, escapeHtml, THEMES, DEFAULT_THEME, themeOf } from './deck.js';
 
 const PER_SHEET = 15; // 3 columns x 5 rows of 55 mm cards on A4
 const COLS = 3;
@@ -10,6 +10,17 @@ const overrides = store.get('hs_overrides') || {}; // { trackId: { title, artist
 const skipped = new Set(store.get('hs_skipped') || []);
 const printed = new Set(store.get('hs_printed') || []);
 let songs = []; // [{ id, title, artist, year, flag }]
+let playlistId = null;
+const deckSettings = store.get('hs_deck_settings') || {}; // { playlistId: { theme, showName } }
+const settings = () => deckSettings[playlistId || 'demo'] || { theme: DEFAULT_THEME, showName: false };
+function saveSettings(patch) {
+  deckSettings[playlistId || 'demo'] = { ...settings(), ...patch };
+  store.set('hs_deck_settings', deckSettings);
+}
+function syncSettingsUi() {
+  $('theme').value = settings().theme;
+  $('showName').checked = settings().showName;
+}
 
 const save = () => {
   store.set('hs_overrides', overrides);
@@ -43,6 +54,8 @@ async function loadPlaylist() {
   if (!id) return showError(new Error('That doesn’t look like a Spotify playlist link.'));
   store.set('hs_last_playlist', $('playlist').value.trim());
   if (!isLoggedIn()) return login();
+  playlistId = id;
+  syncSettingsUi();
   $('loadBtn').disabled = true;
   $('loadBtn').textContent = 'Loading…';
   try {
@@ -110,6 +123,8 @@ function textClass(str, long, vlong) {
 
 async function renderSheets() {
   const cards = visibleSongs().filter((s) => !skipped.has(s.id)).map(view);
+  const theme = themeOf(settings().theme);
+  const label = settings().showName ? `<div class="mark" style="color:${theme.labelColor}">${escapeHtml(theme.label)}</div>` : '';
   $('printPanel').classList.toggle('hidden', !songs.length);
   $('previewTitle').classList.toggle('hidden', !cards.length);
   const sheets = Math.ceil(cards.length / PER_SHEET);
@@ -124,9 +139,9 @@ async function renderSheets() {
     chunk.forEach((c, i) => {
       const row = Math.floor(i / COLS);
       const col = i % COLS;
-      fronts[i] = `<div class="card front"><div class="qr">${qrs[p * PER_SHEET + i]}</div></div>`;
+      fronts[i] = `<div class="card front" style="background:${theme.front}"><div class="qr" style="border-color:${theme.accent}">${qrs[p * PER_SHEET + i]}</div>${label}</div>`;
       // Mirror columns so each back lands behind its front when printed double-sided (long-edge flip).
-      backs[row * COLS + (COLS - 1 - col)] = `<div class="card back" style="background:${cardBackground(c.id, p * PER_SHEET + i)}">
+      backs[row * COLS + (COLS - 1 - col)] = `<div class="card back" style="background:${cardBackground(c.id, p * PER_SHEET + i, theme)}">
         <div class="artist ${textClass(c.artist, 28, 45)}">${escapeHtml(c.artist)}</div>
         <div class="year">${escapeHtml(c.year || '????')}</div>
         <div class="title ${textClass(c.title, 32, 55)}">${escapeHtml(c.title)}</div>
@@ -145,6 +160,14 @@ $('loadBtn').onclick = loadPlaylist;
 $('playlist').addEventListener('keydown', (e) => { if (e.key === 'Enter') loadPlaylist(); });
 $('onlyNew').onchange = $('onlyFlagged').onchange = () => { renderTable(); renderSheets(); };
 $('printBtn').onclick = () => window.print();
+$('theme').innerHTML = Object.entries(THEMES).map(([k, t]) => `<option value="${k}">${escapeHtml(t.name)}</option>`).join('');
+$('theme').onchange = () => {
+  const theme = $('theme').value;
+  // Turning on a named deck style shows its name on the fronts by default.
+  saveSettings({ theme, showName: theme !== DEFAULT_THEME });
+  syncSettingsUi(); renderSheets();
+};
+$('showName').onchange = () => { saveSettings({ showName: $('showName').checked }); renderSheets(); };
 $('markPrinted').onclick = () => {
   const ids = visibleSongs().filter((s) => !skipped.has(s.id)).map((s) => s.id);
   if (!ids.length) return;
@@ -184,6 +207,7 @@ tbody.addEventListener('focusout', (e) => {
 // ---------- start ----------
 refreshAuthUi();
 $('playlist').value = store.get('hs_last_playlist') || '';
+syncSettingsUi();
 
 if (isLoggedIn() && store.get('hs_last_playlist') && !new URLSearchParams(location.search).has('demo')) {
   // Coming back from the Spotify login (or reopening the page): load the playlist straight away.
