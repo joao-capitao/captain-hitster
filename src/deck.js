@@ -66,28 +66,29 @@ export const THEMES = {
   wgb: {
     name: 'White Girl Bangers',
     label: 'white girl bangers',
-    // Bright "brat" lime and fresh mints with pastel pink accents: pop, not jungle.
+    // Sea and sky blues with lots of variety. Each base has its own text colour (ink).
     bases: [
-      'linear-gradient(135deg, #8ace00 0%, #b6f23d 100%)',
-      'linear-gradient(160deg, #e6fbb8 0%, #8ace00 100%)',
-      'linear-gradient(135deg, #a7f3d0 0%, #6ee7b7 50%, #bef264 100%)',
-      'linear-gradient(135deg, #8ace00 0%, #8ace00 55%, #f9a8d4 130%)',
-      'radial-gradient(circle at 30% 30%, #f7fee7 0%, #a3e635 60%, #7cc000 100%)',
-      'linear-gradient(200deg, #d8fbdc 0%, #80ed99 60%, #57cc99 100%)',
-      'conic-gradient(from 120deg at 60% 40%, #bef264, #86efac, #d9f99d, #fbcfe8, #bef264)',
-      'linear-gradient(135deg, #9ae600 0%, #9ae600 60%, #f0fdf4 100%)',
-      'linear-gradient(135deg, #b7e4a0 0%, #e4f7c5 60%, #fbcfe8 120%)',
-      'linear-gradient(160deg, #bef264 0%, #4ade80 100%)',
+      { bg: 'linear-gradient(180deg, #d4eeff 0%, #7cc8f7 100%)', ink: '#0b2540' },
+      { bg: 'linear-gradient(160deg, #0e5a8a 0%, #03223d 100%)', ink: '#ffffff' },
+      { bg: 'linear-gradient(135deg, #7ff0dc 0%, #22a6c9 100%)', ink: '#06283a' },
+      { bg: 'radial-gradient(circle at 30% 20%, #effdff 0%, #7fd8ec 50%, #1f93bd 100%)', ink: '#06283a' },
+      { bg: 'linear-gradient(135deg, #2b7de0 0%, #0a3d7a 100%)', ink: '#ffffff' },
+      { bg: 'linear-gradient(135deg, #eef7ff 0%, #a9d4f5 100%)', ink: '#0b2540' },
+      { bg: 'linear-gradient(200deg, #9be7f3 0%, #3fa9e0 100%)', ink: '#06283a' },
+      { bg: 'linear-gradient(180deg, #8fb4ff 0%, #2c4fa8 100%)', ink: '#ffffff' },
+      { bg: 'linear-gradient(135deg, #c9f5ec 0%, #7dd3e8 100%)', ink: '#06283a' },
+      { bg: 'linear-gradient(135deg, #1593b0 0%, #0c4a6e 100%)', ink: '#ffffff' },
+      { bg: 'linear-gradient(135deg, #c4d3ff 0%, #8aa6f3 100%)', ink: '#0f1f4d' },
+      { bg: 'conic-gradient(from 200deg at 35% 30%, #5fd0f5, #1e5fbf, #062a52, #5fd0f5)', ink: '#ffffff' },
     ],
-    glows: ['#ffffffd0', '#f9a8d4b0', '#ffffffa0', '#fbcfe8c0'],
-    patterns: ['sparkles', 'hearts', 'glitter', 'sparkles', 'none'],
+    glows: ['#ffffffd0', '#e0f7ffb0', '#ffffff90', '#bff3ffb0'],
+    patterns: ['waves', 'sparkles', 'bubbles', 'glitter', 'none'],
     readability: false,
-    text: '#10180a',
     textClass: 't-pop',
-    front: 'radial-gradient(circle at 50% 30%, #c8f560 0%, #8ace00 70%)',
-    frontPattern: 'sparkles',
-    accent: '#f472b6',
-    labelColor: '#10180a',
+    front: 'linear-gradient(180deg, #bfe6ff 0%, #7cc8f7 45%, #1f7fc4 55%, #0b3f6e 100%)',
+    frontPattern: 'glitter',
+    accent: '#ffffff',
+    labelColor: '#ffffff',
   },
 };
 export const DEFAULT_THEME = 'captain';
@@ -102,6 +103,8 @@ const NAMED_PATTERNS = {
   sparkles: svg(60, STAR(14, 14, 7, '#fff', .8) + STAR(44, 40, 4, '#fff', .7) + STAR(40, 10, 2.5, '#fff', .6) + STAR(12, 46, 3, '#fff', .6)) + ' 0 0 / 14mm 14mm',
   hearts: svg(60, HEART(8, 8, 1.2, '#f472b6', .45) + HEART(36, 34, .9, '#fff', .6) + HEART(40, 6, .6, '#f472b6', .35)) + ' 0 0 / 13mm 13mm',
   glitter: svg(50, [[5,7],[18,3],[31,12],[44,5],[9,22],[24,27],[39,24],[3,38],[17,44],[30,37],[46,41]].map(([x, y], k) => `<circle cx='${x}' cy='${y}' r='${k % 3 ? .9 : 1.5}' fill='#fff' fill-opacity='${k % 2 ? .75 : .5}'/>`).join('')) + ' 0 0 / 9mm 9mm',
+  waves: svg(80, [10, 30, 50, 70].map((y) => `<path d='M0 ${y} Q10 ${y - 6} 20 ${y} T40 ${y} T60 ${y} T80 ${y}' fill='none' stroke='#fff' stroke-opacity='.35' stroke-width='1.6'/>`).join('')) + ' 0 0 / 16mm 16mm',
+  bubbles: svg(60, [[12, 14, 5], [42, 10, 3], [30, 34, 7], [8, 46, 3], [50, 48, 4]].map(([x, y, r]) => `<circle cx='${x}' cy='${y}' r='${r}' fill='#fff' fill-opacity='.12' stroke='#fff' stroke-opacity='.55' stroke-width='1'/>`).join('')) + ' 0 0 / 15mm 15mm',
   none: 'linear-gradient(transparent 0 0)',
 };
 export const patternCss = (name) => NAMED_PATTERNS[name] || NAMED_PATTERNS.none;
@@ -117,10 +120,16 @@ function hash(id) {
   for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
   return h;
 }
+const baseOf = (i, theme) => {
+  const b = theme.bases[(i * 5) % theme.bases.length];
+  return typeof b === 'string' ? { bg: b, ink: theme.text } : b;
+};
+/** Text colour for a card back (undefined = default white). */
+export const cardInk = (i, theme = themeOf()) => baseOf(i, theme).ink;
 /** CSS background for a card back. `i` is the card's position, so neighbours differ. */
 export function cardBackground(id, i, theme = themeOf()) {
   const h = hash(id);
-  const base = theme.bases[(i * 5) % theme.bases.length];
+  const base = baseOf(i, theme).bg;
   const glowColor = theme.glows ? theme.glows[(h >>> 7) % theme.glows.length] : theme.glow;
   const glow = `radial-gradient(circle at ${GLOWS[h % GLOWS.length]}, ${glowColor} 0%, transparent 45%)`;
   const pattern = theme.patterns

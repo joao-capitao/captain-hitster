@@ -1,6 +1,6 @@
 import QRCode from 'qrcode';
 import { api, login, logout, isLoggedIn, store, AuthError, ApiError } from './spotify.js';
-import { qrText, parsePlaylistId, cleanTitle, yearLooksSuspicious, cardBackground, escapeHtml, THEMES, DEFAULT_THEME, themeOf, patternCss } from './deck.js';
+import { qrText, parsePlaylistId, cleanTitle, yearLooksSuspicious, cardBackground, escapeHtml, THEMES, DEFAULT_THEME, themeOf, patternCss, cardInk } from './deck.js';
 
 const PER_SHEET = 15; // 3 columns x 5 rows of 55 mm cards on A4
 const COLS = 3;
@@ -141,7 +141,7 @@ async function renderSheets() {
       const col = i % COLS;
       fronts[i] = `<div class="card front ${theme.textClass || ''}" style="background:${theme.frontPattern ? patternCss(theme.frontPattern) + ', ' : ''}${theme.front}"><div class="qr" style="border-color:${theme.accent}">${qrs[p * PER_SHEET + i]}</div>${label}</div>`;
       // Mirror columns so each back lands behind its front when printed double-sided (long-edge flip).
-      backs[row * COLS + (COLS - 1 - col)] = `<div class="card back ${theme.textClass || ''}" style="background:${cardBackground(c.id, p * PER_SHEET + i, theme)};${theme.text ? `color:${theme.text}` : ''}">
+      backs[row * COLS + (COLS - 1 - col)] = `<div class="card back ${theme.textClass || ''}" style="background:${cardBackground(c.id, p * PER_SHEET + i, theme)};${cardInk(p * PER_SHEET + i, theme) ? `color:${cardInk(p * PER_SHEET + i, theme)}` : ''}">
         <div class="artist ${textClass(c.artist, 28, 45)}">${escapeHtml(c.artist)}</div>
         <div class="year">${escapeHtml(c.year || '????')}</div>
         <div class="title ${textClass(c.title, 32, 55)}">${escapeHtml(c.title)}</div>
