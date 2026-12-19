@@ -1,4 +1,4 @@
-# ⚓ Captain Hitster
+# Captain Hitster
 
 A personal, home-made version of the Hitster music game, powered by your own Spotify Premium account.
 

@@ -38,23 +38,42 @@ export function yearLooksSuspicious(rawTitle, album) {
   return album?.album_type === 'compilation' || SUSPICIOUS.test(rawTitle) || SUSPICIOUS.test(album?.name || '');
 }
 
-// Black + cool blue gradients for the card backs; each song gets one of these.
-const GRADIENTS = [
-  'linear-gradient(150deg, #03060c 0%, #1d4ed8 100%)',
-  'linear-gradient(150deg, #0ea5e9 0%, #1e3a8a 100%)',
-  'linear-gradient(160deg, #22d3ee 0%, #0b1220 85%)',
-  'linear-gradient(140deg, #3b82f6 0%, #020617 100%)',
-  'linear-gradient(150deg, #38bdf8 0%, #3730a3 100%)',
-  'linear-gradient(160deg, #000000 0%, #0284c7 100%)',
-  'linear-gradient(150deg, #60a5fa 0%, #1e40af 60%, #0a0f1c 100%)',
-  'radial-gradient(circle at 30% 20%, #06b6d4 0%, #0c1a33 55%, #000 100%)',
-  'linear-gradient(135deg, #0f172a 0%, #2563eb 55%, #67e8f9 100%)',
-  'radial-gradient(circle at 70% 80%, #2563eb 0%, #0b1220 60%, #000 100%)',
+// Card backs: energetic black + electric-blue looks. Each card mixes a base gradient,
+// a glow spot and a pattern, so neighbouring cards never look the same.
+const BASES = [
+  'linear-gradient(135deg, #00e5ff 0%, #0047ff 100%)',
+  'linear-gradient(150deg, #0047ff 0%, #000814 100%)',
+  'linear-gradient(160deg, #000 0%, #0066ff 60%, #00e5ff 100%)',
+  'linear-gradient(135deg, #3d5afe 0%, #00b8d4 100%)',
+  'linear-gradient(135deg, #6366f1 0%, #0ea5e9 100%)',
+  'linear-gradient(200deg, #00f0ff 0%, #1e40af 55%, #020617 100%)',
+  'linear-gradient(135deg, #001233 0%, #0353a4 50%, #00b4d8 100%)',
+  'conic-gradient(from 210deg at 30% 30%, #00e5ff, #2563eb, #0b0f2a, #00e5ff)',
+  'linear-gradient(135deg, #2dd4bf 0%, #2563eb 100%)',
+  'linear-gradient(135deg, #1d4ed8 0%, #7c3aed 100%)',
+  'linear-gradient(120deg, #020617 0%, #020617 35%, #38bdf8 100%)',
+  'conic-gradient(from 30deg at 70% 70%, #0047ff, #00e5ff, #000814, #0047ff)',
 ];
-export function gradientFor(id) {
+const GLOWS = ['20% 15%', '85% 20%', '80% 85%', '15% 80%', '50% 50%'];
+const PATTERNS = [
+  'repeating-linear-gradient(135deg, #ffffff14 0 1.6mm, transparent 1.6mm 4.5mm)',
+  'repeating-radial-gradient(circle at 85% 90%, #ffffff16 0 .5mm, transparent .5mm 3mm)',
+  'linear-gradient(115deg, transparent 38%, #ffffff30 48%, transparent 58%)',
+  'radial-gradient(#ffffff22 .35mm, transparent .45mm) 0 0 / 3mm 3mm',
+  'linear-gradient(transparent 0 0)',
+];
+function hash(id) {
   let h = 0;
   for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-  return GRADIENTS[h % GRADIENTS.length];
+  return h;
+}
+/** CSS background for a card back. `i` is the card's position, so neighbours differ. */
+export function cardBackground(id, i) {
+  const h = hash(id);
+  const base = BASES[(i * 5) % BASES.length];
+  const glow = `radial-gradient(circle at ${GLOWS[h % GLOWS.length]}, #67e8f9aa 0%, transparent 45%)`;
+  const pattern = PATTERNS[(h >>> 4) % PATTERNS.length];
+  return [pattern, glow, base].join(', ');
 }
 
 export const escapeHtml = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

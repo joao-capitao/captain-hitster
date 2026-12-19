@@ -35,8 +35,9 @@
   padding: 5mm 4mm; color: #fff;
   -webkit-print-color-adjust: exact; print-color-adjust: exact;
 }
-.card.back .artist { font: 700 10pt/1.15 system-ui, sans-serif; }
-.card.back .year { font: 900 30pt/1 system-ui, sans-serif; letter-spacing: -.02em; text-shadow: 0 0 4mm #38bdf880; }
+.card.back .artist, .card.back .title { text-shadow: 0 .3mm 1mm #000a; }
+.card.back .artist { font: 800 10pt/1.15 system-ui, sans-serif; text-transform: uppercase; letter-spacing: .04em; }
+.card.back .year { font: 900 30pt/1 system-ui, sans-serif; letter-spacing: -.02em; text-shadow: 0 0 4mm #00e5ffaa, 0 .4mm 1.2mm #000a; }
 .card.back .title { font: italic 600 9.5pt/1.15 system-ui, sans-serif; }
 .card.back .long { font-size: 8pt; }
 .card.back .vlong { font-size: 6.8pt; }
