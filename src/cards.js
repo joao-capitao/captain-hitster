@@ -124,7 +124,7 @@ async function renderSheets() {
     chunk.forEach((c, i) => {
       const row = Math.floor(i / COLS);
       const col = i % COLS;
-      fronts[i] = `<div class="card front"><div class="qr">${qrs[p * PER_SHEET + i]}</div><div class="mark">CAPTAIN HITSTER</div></div>`;
+      fronts[i] = `<div class="card front"><div class="qr">${qrs[p * PER_SHEET + i]}</div></div>`;
       // Mirror columns so each back lands behind its front when printed double-sided (long-edge flip).
       backs[row * COLS + (COLS - 1 - col)] = `<div class="card back" style="background:${cardBackground(c.id, p * PER_SHEET + i)}">
         <div class="artist ${textClass(c.artist, 28, 45)}">${escapeHtml(c.artist)}</div>
