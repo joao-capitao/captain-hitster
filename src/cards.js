@@ -41,8 +41,8 @@ async function loadPlaylist() {
   showError(null);
   const id = parsePlaylistId($('playlist').value);
   if (!id) return showError(new Error('That doesn’t look like a Spotify playlist link.'));
-  if (!isLoggedIn()) return login();
   store.set('hs_last_playlist', $('playlist').value.trim());
+  if (!isLoggedIn()) return login();
   $('loadBtn').disabled = true;
   $('loadBtn').textContent = 'Loading…';
   try {
@@ -65,6 +65,9 @@ async function loadPlaylist() {
       next = page?.next || null;
     }
     songs = list.filter((s, i) => list.findIndex((x) => x.id === s.id) === i);
+    if (!songs.length) {
+      showError(new Error('Spotify returned no songs for this playlist. Make sure it is a playlist you created yourself (not one you follow or that someone shared), and that it has songs in it.'));
+    }
     $('plName').textContent = `${meta?.name || 'Playlist'} · ${songs.length} songs`;
     $('listPanel').classList.remove('hidden');
     renderTable();
@@ -181,6 +184,11 @@ tbody.addEventListener('focusout', (e) => {
 // ---------- start ----------
 refreshAuthUi();
 $('playlist').value = store.get('hs_last_playlist') || '';
+
+if (isLoggedIn() && store.get('hs_last_playlist') && !new URLSearchParams(location.search).has('demo')) {
+  // Coming back from the Spotify login (or reopening the page): load the playlist straight away.
+  loadPlaylist();
+}
 
 if (new URLSearchParams(location.search).has('demo')) {
   // Layout preview without Spotify: /cards.html?demo
