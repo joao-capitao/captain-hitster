@@ -66,23 +66,17 @@ export const THEMES = {
   wgb: {
     name: 'White Girl Bangers',
     label: 'white girl bangers',
-    // Sea and sky blues with lots of variety. Each base has its own text colour (ink).
+    // Sea and sky blues, a calm set of six. Each base has its own text colour (ink).
     bases: [
       { bg: 'linear-gradient(180deg, #d4eeff 0%, #7cc8f7 100%)', ink: '#0b2540' },
       { bg: 'linear-gradient(160deg, #0e5a8a 0%, #03223d 100%)', ink: '#ffffff' },
       { bg: 'linear-gradient(135deg, #7ff0dc 0%, #22a6c9 100%)', ink: '#06283a' },
       { bg: 'radial-gradient(circle at 30% 20%, #effdff 0%, #7fd8ec 50%, #1f93bd 100%)', ink: '#06283a' },
-      { bg: 'linear-gradient(135deg, #2b7de0 0%, #0a3d7a 100%)', ink: '#ffffff' },
-      { bg: 'linear-gradient(135deg, #eef7ff 0%, #a9d4f5 100%)', ink: '#0b2540' },
       { bg: 'linear-gradient(200deg, #9be7f3 0%, #3fa9e0 100%)', ink: '#06283a' },
-      { bg: 'linear-gradient(180deg, #8fb4ff 0%, #2c4fa8 100%)', ink: '#ffffff' },
-      { bg: 'linear-gradient(135deg, #c9f5ec 0%, #7dd3e8 100%)', ink: '#06283a' },
       { bg: 'linear-gradient(135deg, #1593b0 0%, #0c4a6e 100%)', ink: '#ffffff' },
-      { bg: 'linear-gradient(135deg, #c4d3ff 0%, #8aa6f3 100%)', ink: '#0f1f4d' },
-      { bg: 'conic-gradient(from 200deg at 35% 30%, #5fd0f5, #1e5fbf, #062a52, #5fd0f5)', ink: '#ffffff' },
     ],
-    glows: ['#ffffffd0', '#e0f7ffb0', '#ffffff90', '#bff3ffb0'],
-    patterns: ['waves', 'sparkles', 'bubbles', 'glitter', 'none'],
+    glows: ['#ffffffb0'],
+    patterns: ['waves', 'sparkles', 'none'],
     readability: false,
     textClass: 't-pop',
     front: 'linear-gradient(180deg, #bfe6ff 0%, #7cc8f7 45%, #1f7fc4 55%, #0b3f6e 100%)',
